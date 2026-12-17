@@ -1,0 +1,8 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <FontFamily x:Key="fontChinese">/Fonts/#Chinese Wok Food St</FontFamily>
+    <FontFamily x:Key="fontTaco">/Fonts/#Taco Salad</FontFamily>
+    <FontFamily x:Key="fontSlim">/Fonts/#Slim Summer</FontFamily>
+
+</ResourceDictionary>

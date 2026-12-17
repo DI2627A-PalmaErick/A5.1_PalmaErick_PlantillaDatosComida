@@ -1,0 +1,55 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style x:Key="EstiloNombrePlato" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Tipo}" Value="China">
+                <Setter Property="FontFamily" Value="{StaticResource fontChinese}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tipo}" Value="Americana">
+                <Setter Property="FontFamily" Value="{StaticResource fontSlim}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tipo}" Value="Mexicana">
+                <Setter Property="FontFamily" Value="{StaticResource fontTaco}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="EstiloBandera" TargetType="Image">
+        <Setter Property="Width" Value="32"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="ToolTip" Value="{Binding Tipo}"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Tipo}" Value="China">
+                <Setter Property="Source" Value="/Assets/china.png"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tipo}" Value="Americana">
+                <Setter Property="Source" Value="/Assets/usa.png"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Tipo}" Value="Mexicana">
+                <Setter Property="Source" Value="/Assets/mexico.png"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="EstiloPanelFormulario" TargetType="StackPanel">
+        <Setter Property="IsEnabled" Value="True"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding PlatoActual}" Value="{x:Null}">
+                <Setter Property="IsEnabled" Value="False"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="EstiloIconoAlergeno" TargetType="Image">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Margin" Value="2,0"/>
+        <Setter Property="Visibility" Value="Collapsed"/>
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,136 @@
+﻿<Window x:Class="Comida.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Comida.ViewModels"
+        Title="Erick Palma"
+        Height="550" Width="850"
+        MinHeight="450" MinWidth="700">
+
+    <Window.DataContext>
+        <vm:ComidaViewModel/>
+    </Window.DataContext>
+
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.2*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <ListBox Grid.Column="0"
+                 Margin="0,0,12,0"
+                 ItemsSource="{Binding ListaPlatos}"
+                 SelectedItem="{Binding PlatoActual, Mode=TwoWay}"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 HorizontalContentAlignment="Stretch">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Padding="8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Image Grid.Column="0"
+                                   Source="{Binding Imagen}"
+                                   Height="70" Width="80"
+                                   Stretch="UniformToFill"
+                                   Margin="0,0,10,0"/>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Nombre}"
+                                           Style="{StaticResource EstiloNombrePlato}"/>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                    <Image Style="{StaticResource EstiloBandera}" Margin="0,0,12,0"/>
+
+                                    <Image Source="/Assets/gluten.png" ToolTip="Gluten">
+                                        <Image.Style>
+                                            <Style TargetType="Image" BasedOn="{StaticResource EstiloIconoAlergeno}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Gluten}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Image.Style>
+                                    </Image>
+
+                                    <Image Source="/Assets/soybean.png" ToolTip="Soja">
+                                        <Image.Style>
+                                            <Style TargetType="Image" BasedOn="{StaticResource EstiloIconoAlergeno}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Soja}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Image.Style>
+                                    </Image>
+
+                                    <Image Source="/Assets/milk.png" ToolTip="Leche">
+                                        <Image.Style>
+                                            <Style TargetType="Image" BasedOn="{StaticResource EstiloIconoAlergeno}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Leche}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Image.Style>
+                                    </Image>
+
+                                    <Image Source="/Assets/sulfide.png" ToolTip="Sulfitos">
+                                        <Image.Style>
+                                            <Style TargetType="Image" BasedOn="{StaticResource EstiloIconoAlergeno}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Sulfitos}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Image.Style>
+                                    </Image>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <DockPanel Grid.Column="1" LastChildFill="False">
+            <StackPanel DockPanel.Dock="Top"
+                        Style="{StaticResource EstiloPanelFormulario}">
+                <TextBlock Text="Nombre del plato:" FontWeight="Bold" Margin="0,0,0,4"/>
+                <TextBox Text="{Binding PlatoActual.Nombre, UpdateSourceTrigger=PropertyChanged}"
+                         Margin="0,0,0,12" Padding="4"/>
+
+                <TextBlock Text="Ruta de la imagen:" FontWeight="Bold" Margin="0,0,0,4"/>
+                <TextBox Text="{Binding PlatoActual.Imagen, UpdateSourceTrigger=PropertyChanged}"
+                         Margin="0,0,0,12" Padding="4"/>
+
+                <TextBlock Text="Tipo de comida:" FontWeight="Bold" Margin="0,0,0,4"/>
+                <ComboBox ItemsSource="{Binding TiposDisponibles}"
+                          SelectedItem="{Binding PlatoActual.Tipo}"
+                          Margin="0,0,0,16" Padding="4"/>
+
+                <GroupBox Header="Alérgenos" Padding="8">
+                    <UniformGrid Columns="2">
+                        <CheckBox Content="Gluten" IsChecked="{Binding PlatoActual.Gluten}" Margin="0,4"/>
+                        <CheckBox Content="Soja" IsChecked="{Binding PlatoActual.Soja}" Margin="0,4"/>
+                        <CheckBox Content="Leche" IsChecked="{Binding PlatoActual.Leche}" Margin="0,4"/>
+                        <CheckBox Content="Sulfitos" IsChecked="{Binding PlatoActual.Sulfitos}" Margin="0,4"/>
+                    </UniformGrid>
+                </GroupBox>
+            </StackPanel>
+
+            <Button DockPanel.Dock="Bottom"
+                    Content="Limpiar selección"
+                    Command="{Binding ReiniciarSeleccionCommand}"
+                    Padding="12,8"
+                    Margin="0,12,0,0"/>
+        </DockPanel>
+    </Grid>
+</Window>
